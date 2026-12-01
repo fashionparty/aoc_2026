@@ -8,3 +8,11 @@ List<String> readLines(String path) {
 String readFull(String path) {
   return File(path).readAsStringSync();
 }
+
+void printResult(int day, puzzle, answer) {
+  print("==========");
+  print("DAY: $day");
+  print("PUZZLE: $puzzle");
+  print("ANSWER: $answer");
+  print("==========");
+}
