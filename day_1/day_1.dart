@@ -12,7 +12,7 @@ class Container {
   }
 }
 
-void day1start() {
+void day1Start() {
   final inputLines = readLines("day_1/input.txt");
 
   final containers = listContainers(inputLines);
@@ -31,15 +31,15 @@ void day1start() {
 
 List<Container> listContainers(List<String> input) {
   final List<Container> result = [];
-  for(String id in input) {
+  for (String id in input) {
     var isOccured = false;
-    for(int i=0; i<result.length; i++) {
-      if(result[i].id == int.parse(id)) {
+    for (int i = 0; i < result.length; i++) {
+      if (result[i].id == int.parse(id)) {
         result[i].occurrence++;
         isOccured = true;
       }
     }
-    if(!isOccured) {
+    if (!isOccured) {
       result.add(Container(int.parse(id)));
     }
   }
@@ -48,11 +48,10 @@ List<Container> listContainers(List<String> input) {
 
 List<Container> pickBiggest3(List<Container> input) {
   input.sort((a, b) => b.occurrence.compareTo(a.occurrence));
-  return input.sublist(0,3);
+  return input.sublist(0, 3);
 }
 
 List<Container> pickSmallest3(List<Container> input) {
   input.sort((a, b) => a.occurrence.compareTo(b.occurrence));
-  return input.sublist(0,3);
+  return input.sublist(0, 3);
 }
-

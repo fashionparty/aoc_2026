@@ -6,7 +6,7 @@ List<String> readLines(String path) {
 }
 
 String readFull(String path) {
-  return File(path).readAsStringSync();
+  return readLines(path).join();
 }
 
 void printResult(int day, puzzle, answer) {
@@ -14,5 +14,4 @@ void printResult(int day, puzzle, answer) {
   print("DAY: $day");
   print("PUZZLE: $puzzle");
   print("ANSWER: $answer");
-  print("==========");
 }
